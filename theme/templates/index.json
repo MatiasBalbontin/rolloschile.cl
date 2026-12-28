@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rollos_minimal_home": {
+      "type": "rollos-minimal-home",
+      "settings": {
+        "headline": "Rollos térmicos y etiquetas para tu negocio.",
+        "primary_cta_label": "Comprar ahora",
+        "secondary_cta_label": "Cotizar WhatsApp",
+        "whatsapp_number": "56994388261",
+        "stat_1_value": "24h",
+        "stat_1_label": "despacho a todo Chile",
+        "stat_2_value": "100%",
+        "stat_2_label": "stock inmediato",
+        "stat_3_value": "DTE",
+        "stat_3_label": "boleta o factura"
+      }
+    }
+  },
+  "order": [
+    "rollos_minimal_home"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "rollos-collection",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

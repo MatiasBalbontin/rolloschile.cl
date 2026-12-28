@@ -1,0 +1,100 @@
+{{ 'rollos-minimal.css' | asset_url | stylesheet_tag }}
+
+<section class="rc-page" id="rc-collection-page">
+  <header class="rc-page__header">
+    <span class="rc-page__eyebrow">Catálogo · Facturación DTE</span>
+    <h1 class="rc-page__title">{{ collection.title | default: 'Catálogo completo' }}</h1>
+    {%- if collection.description != blank -%}
+      <p class="rc-page__lead">{{ collection.description }}</p>
+    {%- else -%}
+      <p class="rc-page__lead">Rollos térmicos POS, etiquetas de envío e insumos industriales con despacho 24h a todo Chile.</p>
+    {%- endif -%}
+  </header>
+
+  <div class="rc-col-toolbar">
+    <input
+      type="search"
+      id="rc-col-search"
+      class="rc-col-search"
+      placeholder="Buscar por medida, formato o uso (ej: 80x80, etiqueta, ribbon)..."
+      aria-label="Buscar productos en esta categoría"
+    >
+    <select id="rc-col-sort" class="rc-col-sort" aria-label="Ordenar productos">
+      <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Más vendidos</option>
+      <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Menor precio</option>
+      <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Mayor precio</option>
+    </select>
+  </div>
+
+  {%- if collection.products.size > 0 -%}
+    <div class="rc-col-grid" id="rc-col-grid">
+      {%- for item in collection.products -%}
+        <article class="rc-mh-card product-card" data-col-title="{{ item.title | downcase | escape }} {{ item.type | downcase | escape }}">
+          <a href="{{ item.url }}" class="rc-mh-card__thumb">
+            {%- if item.featured_image != blank -%}
+              {{ item.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', alt: item.title }}
+            {%- else -%}
+              <img src="{{ 'rc-rollo-80x80.jpg' | asset_url }}" alt="{{ item.title | escape }}" width="400" height="300" loading="lazy">
+            {%- endif -%}
+          </a>
+          <div class="rc-mh-card__body">
+            <h2 class="rc-mh-card__title">
+              <a href="{{ item.url }}" class="rc-cine-link">{{ item.title }}</a>
+            </h2>
+            <p class="rc-mh-card__price">{{ item.price | money }}</p>
+            <p class="rc-mh-card__subtitle">{{ item.type | default: 'Stock inmediato · DTE' }}</p>
+            <div class="rc-mh-card__footer">
+              {%- if item.available -%}
+                <form method="post" action="/cart/add" class="rc-mh-card__form">
+                  <input type="hidden" name="id" value="{{ item.selected_or_first_available_variant.id }}">
+                  <button type="submit" class="rc-mh-card__buy">Comprar</button>
+                </form>
+              {%- else -%}
+                <a href="{{ item.url }}" class="rc-mh-card__buy">Ver detalles</a>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="rc-glass-panel" style="padding: 36px; text-align: center;">
+      <p class="rc-page__lead" style="margin: 0 auto 20px;">No hay productos publicados en esta colección todavía.</p>
+      <a href="/collections/all" class="rc-btn-primary">Ver todo el catálogo</a>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (function () {
+    const searchInput = document.getElementById('rc-col-search');
+    const sortSelect = document.getElementById('rc-col-sort');
+    const cards = document.querySelectorAll('#rc-col-grid [data-col-title]');
+
+    if (searchInput && cards.length) {
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        cards.forEach(function (card) {
+          const title = card.getAttribute('data-col-title') || '';
+          card.style.display = !q || title.includes(q) ? '' : 'none';
+        });
+      });
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function () {
+        const url = new URL(window.location.href);
+        url.searchParams.set('sort_by', sortSelect.value);
+        window.location.href = url.toString();
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Catálogo Dark Rollos",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

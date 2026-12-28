@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0A0A0A"/>
+  <!-- Etiqueta desenrollándose hacia abajo/izquierda -->
+  <path d="M16 26 L10 49 L32 53 L38 35 Z" fill="#E2E8F0"/>
+  <!-- Doblez / acento naranja industrial en la esquina de la etiqueta -->
+  <path d="M10 49 L17 44 L20 50.8 Z" fill="#FF4D00"/>
+  <!-- Cuerpo cilíndrico del rollo -->
+  <path d="M22 14 H44 C50.6 14 55 20.3 55 28 C55 35.7 50.6 42 44 42 H22 C15.4 42 11 35.7 11 28 C11 20.3 15.4 14 22 14 Z" fill="#FFFFFF"/>
+  <!-- Cara lateral derecha del rollo -->
+  <ellipse cx="44" cy="28" rx="9" ry="14" fill="#E5E7EB"/>
+  <!-- Núcleo interior (borde naranja + centro oscuro) -->
+  <ellipse cx="44" cy="28" rx="5" ry="8" fill="#0A0A0A" stroke="#FF4D00" stroke-width="2"/>
+</svg>

@@ -1,0 +1,617 @@
+{{ 'rollos-b2b.css' | asset_url | stylesheet_tag }}
+
+{%- assign wa_number = section.settings.whatsapp_number | default: '56994388261' | replace: '+', '' | replace: ' ', '' -%}
+
+<div class="rc-st" id="rc-stuffsus-root">
+  {%- comment -%} 1. HERO BANNER + COUPLED WHITE SEARCH DOCK {%- endcomment -%}
+  <section class="rc-st-hero-wrap" aria-label="Portada principal">
+    <div class="rc-st__container">
+      <div class="rc-st-hero">
+        {%- if section.settings.hero_image != blank -%}
+          {{
+            section.settings.hero_image
+            | image_url: width: 1600
+            | image_tag: class: 'rc-st-hero__img', loading: 'eager', fetchpriority: 'high', alt: 'Rollos térmicos e insumos industriales Rollos Chile'
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'rc-hero.jpg' | asset_url }}"
+            alt="Rollos térmicos e insumos industriales Rollos Chile"
+            class="rc-st-hero__img"
+            width="1600"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+        <div class="rc-st-hero__glass-card">
+          <div class="rc-st-hero__glass-pill">
+            <span class="rc-st-hero__glass-dot" aria-hidden="true"></span>
+            <span>Stock inmediato · Despacho B2B a todo Chile</span>
+          </div>
+          <h1 class="rc-st-hero__wordmark">{{ section.settings.hero_wordmark }}</h1>
+          <p class="rc-st-hero__sub">Rollos térmicos POS, etiquetas industriales y ribbons por caja cerrada con factura DTE.</p>
+        </div>
+      </div>
+
+      <div class="rc-st-search-dock">
+        <h2 class="rc-st-search-dock__title">{{ section.settings.dock_title }}</h2>
+        <form class="rc-st-search-form" id="rc-st-search-form" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="rc-st-search-input"
+            class="rc-st-search-input"
+            placeholder="Buscar rollo 80x80, etiqueta, ribbon..."
+            aria-label="Buscar productos"
+          >
+          <button type="submit" class="rc-pill-btn rc-pill-btn--solid">Buscar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 2. SIDEBAR + 3-COLUMN PRODUCT GRID {%- endcomment -%}
+  <section class="rc-st-main" id="catalogo-b2b" aria-label="Catálogo de productos">
+    <div class="rc-st__container">
+      <button
+        type="button"
+        class="rc-pill-btn rc-pill-btn--outline rc-st-mobile-filter-btn"
+        id="rc-st-mobile-filter-toggle"
+        aria-expanded="false"
+        aria-controls="rc-st-sidebar"
+      >
+        <span>Categorías y filtros</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="21" x2="4" y2="14"></line>
+          <line x1="4" y1="10" x2="4" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12" y2="3"></line>
+          <line x1="20" y1="21" x2="20" y2="16"></line>
+          <line x1="20" y1="12" x2="20" y2="3"></line>
+        </svg>
+      </button>
+
+      <div class="rc-st-layout">
+        {%- comment -%} Sidebar Izquierda {%- endcomment -%}
+        <aside class="rc-st-sidebar" id="rc-st-sidebar" aria-label="Filtros de catálogo">
+          <div>
+            <h3 class="rc-st-sidebar__heading">Categorías</h3>
+            <ul class="rc-st-cat-list">
+              <li>
+                <button type="button" class="rc-st-cat-btn" data-st-cat="all" aria-pressed="true">
+                  <span class="rc-st-cat-btn__left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <span>Todos los Productos</span>
+                  </span>
+                  <span class="rc-st-count-badge">9</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rc-st-cat-btn" data-st-cat="rollos" aria-pressed="false">
+                  <span class="rc-st-cat-btn__left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8"></circle>
+                      <circle cx="12" cy="12" r="2.5"></circle>
+                    </svg>
+                    <span>Rollos Térmicos</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rc-st-cat-btn" data-st-cat="envio" aria-pressed="false">
+                  <span class="rc-st-cat-btn__left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="1" y="3" width="15" height="13" rx="1"></rect>
+                      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                      <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                      <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                    <span>Etiquetas Envío</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rc-st-cat-btn" data-st-cat="industrial" aria-pressed="false">
+                  <span class="rc-st-cat-btn__left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                      <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                    </svg>
+                    <span>Transferencia Industrial</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rc-st-cat-btn" data-st-cat="ribbons" aria-pressed="false">
+                  <span class="rc-st-cat-btn__left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="8" cy="12" r="4.5"></circle>
+                      <circle cx="16" cy="12" r="4.5"></circle>
+                    </svg>
+                    <span>Ribbons y Cintas</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rc-st-cat-btn" data-st-cat="minsal" aria-pressed="false">
+                  <span class="rc-st-cat-btn__left">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span>Sellos MINSAL</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <details class="rc-st-accordion" open>
+            <summary>
+              <span>Colecciones</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="rc-st-accordion__body">
+              <button type="button" class="rc-st-cat-btn" data-st-tag="all" aria-pressed="true">Todo el stock</button>
+              <button type="button" class="rc-st-cat-btn" data-st-tag="bestseller" aria-pressed="false">Más vendidos</button>
+              <button type="button" class="rc-st-cat-btn" data-st-tag="mayorista" aria-pressed="false">Por caja / Mayorista</button>
+              <button type="button" class="rc-st-cat-btn" data-st-tag="oferta" aria-pressed="false">En oferta</button>
+            </div>
+          </details>
+        </aside>
+
+        {%- comment -%} Grid de 3 Columnas {%- endcomment -%}
+        <div>
+          <div class="rc-st-grid" id="rc-st-grid">
+            <article class="rc-st-card" data-st-cat="rollos" data-st-tags="bestseller mayorista" data-st-name="Rollo Térmico 80x80 mm POS Boleta">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-rollo-80x80.jpg' | asset_url }}" alt="Rollo Térmico 80x80 mm" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">Térmico</span>
+              </div>
+              <h3 class="rc-st-card__title">Rollo Térmico 80×80 mm</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 4.9 (210 cajas)</span>
+                <span class="rc-st-card__price">$54.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Rollo Térmico 80x80 mm">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Rollo%20T%C3%A9rmico%2080x80%20mm%20(%2454.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+
+            <article class="rc-st-card" data-st-cat="rollos" data-st-tags="bestseller mayorista oferta" data-st-name="Rollo Térmico 57x40 mm Transbank POS">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-rollo-57x40.jpg' | asset_url }}" alt="Rollo Térmico 57x40 mm" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">Térmico</span>
+              </div>
+              <h3 class="rc-st-card__title">Rollo Térmico 57×40 mm</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 4.9 (185 cajas)</span>
+                <span class="rc-st-card__price">$34.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Rollo Térmico 57x40 mm">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Rollo%20T%C3%A9rmico%2057x40%20mm%20(%2434.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+
+            <article class="rc-st-card" data-st-cat="envio" data-st-tags="bestseller mayorista" data-st-name="Etiqueta Envío 100x150 mm Térmica Directa">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-etiqueta-100x150.jpg' | asset_url }}" alt="Etiqueta Envío 100x150 mm" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">Envío</span>
+              </div>
+              <h3 class="rc-st-card__title">Etiqueta Envío 100×150 mm</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 5.0 (320 cajas)</span>
+                <span class="rc-st-card__price">$42.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Etiqueta Envío 100x150 mm">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Etiqueta%20Env%C3%ADo%20100x150%20mm%20(%2442.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+
+            <article class="rc-st-card" data-st-cat="industrial" data-st-tags="mayorista" data-st-name="Etiqueta Couché 50x25 mm 2 Columnas">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-etiqueta-50x25.jpg' | asset_url }}" alt="Etiqueta Couché 50x25 mm" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">Industrial</span>
+              </div>
+              <h3 class="rc-st-card__title">Etiqueta Couché 50×25 mm</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 4.8 (95 cajas)</span>
+                <span class="rc-st-card__price">$58.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Etiqueta Couché 50x25 mm">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Etiqueta%20Couch%C3%A9%2050x25%20mm%20(%2458.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+
+            <article class="rc-st-card" data-st-cat="industrial" data-st-tags="mayorista oferta" data-st-name="Etiqueta BOPP Adhesivo Especial Frío">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-etiqueta-bopp.jpg' | asset_url }}" alt="Etiqueta BOPP Adhesivo Especial" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">Pack</span>
+              </div>
+              <h3 class="rc-st-card__title">Etiqueta BOPP Especial</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 4.9 (72 packs)</span>
+                <span class="rc-st-card__price">$69.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Etiqueta BOPP Especial">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Etiqueta%20BOPP%20Especial%20(%2469.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+
+            <article class="rc-st-card" data-st-cat="ribbons" data-st-tags="bestseller mayorista" data-st-name="Ribbon Cera Resina 110x300 m">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-ribbon-110x300.jpg' | asset_url }}" alt="Ribbon 110x300 m" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">Ribbon</span>
+              </div>
+              <h3 class="rc-st-card__title">Ribbon 110×300 m</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 4.9 (140 cajas)</span>
+                <span class="rc-st-card__price">$10.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Ribbon 110x300 m">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Ribbon%20110x300%20m%20(%2410.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+
+            <article class="rc-st-card" data-st-cat="rollos" data-st-tags="mayorista" data-st-name="Rollo Térmico 80x50 mm Comandas">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-rollo-80x80.jpg' | asset_url }}" alt="Rollo Térmico 80x50 mm" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">Térmico</span>
+              </div>
+              <h3 class="rc-st-card__title">Rollo Térmico 80×50 mm</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 4.8 (64 cajas)</span>
+                <span class="rc-st-card__price">$44.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Rollo Térmico 80x50 mm">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Rollo%20T%C3%A9rmico%2080x50%20mm%20(%2444.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+
+            <article class="rc-st-card" data-st-cat="minsal" data-st-tags="mayorista oferta" data-st-name="Sellos MINSAL Etiqueta Alto en">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-etiqueta-50x25.jpg' | asset_url }}" alt="Sellos MINSAL" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">MINSAL</span>
+              </div>
+              <h3 class="rc-st-card__title">Sellos Nutricionales MINSAL</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 4.9 (88 cajas)</span>
+                <span class="rc-st-card__price">$39.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Sellos Nutricionales MINSAL">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Sellos%20MINSAL%20(%2439.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+
+            <article class="rc-st-card" data-st-cat="envio" data-st-tags="mayorista" data-st-name="Etiqueta Envío 100x100 mm Courier">
+              <div class="rc-st-card__media">
+                <img src="{{ 'rc-etiqueta-100x150.jpg' | asset_url }}" alt="Etiqueta Envío 100x100 mm" class="rc-st-card__img" width="800" height="600" loading="lazy">
+                <span class="rc-st-card__tag">Envío</span>
+              </div>
+              <h3 class="rc-st-card__title">Etiqueta Envío 100×100 mm</h3>
+              <div class="rc-st-card__meta">
+                <span class="rc-st-card__rating">★ 4.8 (112 cajas)</span>
+                <span class="rc-st-card__price">$38.900</span>
+              </div>
+              <div class="rc-st-card__actions">
+                <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Etiqueta Envío 100x100 mm">Agregar</button>
+                <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20comprar%20Etiqueta%20Env%C3%ADo%20100x100%20mm%20(%2438.900)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+              </div>
+            </article>
+          </div>
+
+          {%- comment -%} Paginación Minimalista {%- endcomment -%}
+          <nav class="rc-st-pagination" aria-label="Paginación de catálogo">
+            <button type="button" class="rc-st-page-nav" id="rc-st-prev" disabled>← Anterior</button>
+            <div class="rc-st-page-nums">
+              <button type="button" class="rc-st-page-btn" data-st-page="1" aria-current="page">1</button>
+              <button type="button" class="rc-st-page-btn" data-st-page="2">2</button>
+            </div>
+            <button type="button" class="rc-st-page-nav" id="rc-st-next">Siguiente →</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 3. CARRUSEL DE RECOMENDADOS {%- endcomment -%}
+  <section class="rc-st-rec" aria-labelledby="rc-st-rec-title">
+    <div class="rc-st__container">
+      <div class="rc-st-rec__head">
+        <h2 id="rc-st-rec-title" class="rc-st-rec__title">Explora nuestras recomendaciones</h2>
+        <div class="rc-st-rec__arrows">
+          <button type="button" class="rc-st-arrow-btn" id="rc-rec-prev" aria-label="Anterior">←</button>
+          <button type="button" class="rc-st-arrow-btn" id="rc-rec-next" aria-label="Siguiente">→</button>
+        </div>
+      </div>
+
+      <div class="rc-st-rec__track" id="rc-rec-track">
+        <article class="rc-st-card">
+          <div class="rc-st-card__media">
+            <img src="{{ 'rc-rollo-80x80.jpg' | asset_url }}" alt="Pack Mayorista 80x80 mm" class="rc-st-card__img" width="800" height="600" loading="lazy">
+            <span class="rc-st-card__tag">Top Ventas</span>
+          </div>
+          <h3 class="rc-st-card__title">Pack 5 Cajas 80×80 mm</h3>
+          <div class="rc-st-card__meta">
+            <span class="rc-st-card__rating">250 rollos · -10%</span>
+            <span class="rc-st-card__price">$247.000</span>
+          </div>
+          <div class="rc-st-card__actions">
+            <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Pack 5 Cajas 80x80 mm">Agregar</button>
+            <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20cotizar%20Pack%205%20Cajas%2080x80%20mm." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+          </div>
+        </article>
+
+        <article class="rc-st-card">
+          <div class="rc-st-card__media">
+            <img src="{{ 'rc-etiqueta-100x150.jpg' | asset_url }}" alt="Pack Logístico 100x150 mm" class="rc-st-card__img" width="800" height="600" loading="lazy">
+            <span class="rc-st-card__tag">E-commerce</span>
+          </div>
+          <h3 class="rc-st-card__title">Pack Logístico 100×150</h3>
+          <div class="rc-st-card__meta">
+            <span class="rc-st-card__rating">12.000 etiq · Sin ribbon</span>
+            <span class="rc-st-card__price">$81.500</span>
+          </div>
+          <div class="rc-st-card__actions">
+            <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Pack Logístico 100x150">Agregar</button>
+            <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20cotizar%20Pack%20Log%C3%ADstico%20100x150." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+          </div>
+        </article>
+
+        <article class="rc-st-card">
+          <div class="rc-st-card__media">
+            <img src="{{ 'rc-ribbon-110x300.jpg' | asset_url }}" alt="Kit Ribbon + Couché" class="rc-st-card__img" width="800" height="600" loading="lazy">
+            <span class="rc-st-card__tag">Combo</span>
+          </div>
+          <h3 class="rc-st-card__title">Kit Bodega Couché + Ribbon</h3>
+          <div class="rc-st-card__meta">
+            <span class="rc-st-card__rating">Compatible Zebra/TSC</span>
+            <span class="rc-st-card__price">$66.900</span>
+          </div>
+          <div class="rc-st-card__actions">
+            <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Kit Bodega Couché + Ribbon">Agregar</button>
+            <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20cotizar%20Kit%20Bodega%20Couch%C3%A9%20%2B%20Ribbon." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+          </div>
+        </article>
+
+        <article class="rc-st-card">
+          <div class="rc-st-card__media">
+            <img src="{{ 'rc-rollo-57x40.jpg' | asset_url }}" alt="Caja Transbank 57x40" class="rc-st-card__img" width="800" height="600" loading="lazy">
+            <span class="rc-st-card__tag">POS</span>
+          </div>
+          <h3 class="rc-st-card__title">Caja POS 57×40 (×100)</h3>
+          <div class="rc-st-card__meta">
+            <span class="rc-st-card__rating">Stock inmediato</span>
+            <span class="rc-st-card__price">$34.900</span>
+          </div>
+          <div class="rc-st-card__actions">
+            <button type="button" class="rc-pill-btn rc-pill-btn--outline" data-st-add="Caja POS 57x40 (x100)">Agregar</button>
+            <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20cotizar%20Caja%20POS%2057x40%20(x100)." target="_blank" rel="noopener" class="rc-pill-btn rc-pill-btn--solid">Comprar</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 4. BANNER CTA DE CIERRE OSCURO (#1A1A1A) {%- endcomment -%}
+  <section class="rc-st-cta-band" id="cotizar-volumen" aria-labelledby="rc-st-cta-title">
+    <div class="rc-st__container">
+      <div class="rc-st-cta-box">
+        <div>
+          <h2 id="rc-st-cta-title" class="rc-st-cta-box__title">¿Listo para abastecer tu negocio?</h2>
+          {% form 'contact', id: 'RollosStuffsusCTAForm' %}
+            <input type="hidden" name="contact[body]" value="Solicitud de catálogo / cotización mayorista desde banner principal.">
+            <div class="rc-st-cta-pill-form">
+              <input
+                type="email"
+                name="contact[email]"
+                class="rc-st-cta-pill-input"
+                placeholder="Tu correo corporativo"
+                aria-label="Tu correo corporativo"
+                required
+              >
+              <button type="submit" class="rc-pill-btn rc-pill-btn--solid">Enviar</button>
+            </div>
+            {% if form.posted_successfully? %}
+              <p class="rc-st-cta-feedback" role="status">Listo. Te enviaremos nuestra lista mayorista a la brevedad.</p>
+            {% endif %}
+          {% endform %}
+        </div>
+
+        <div>
+          <p class="rc-st-cta-box__copy">
+            Despacho el mismo día en Santiago, envíos a todo Chile y facturación electrónica DTE inmediata. ¿Necesitas atención directa? Escríbenos al WhatsApp <strong>+56 9 9438 8261</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rc-st-toast" id="rc-st-toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+  (function () {
+    const root = document.getElementById('rc-stuffsus-root');
+    if (!root) return;
+
+    const searchForm = document.getElementById('rc-st-search-form');
+    const searchInput = document.getElementById('rc-st-search-input');
+    const catButtons = root.querySelectorAll('[data-st-cat]');
+    const tagButtons = root.querySelectorAll('[data-st-tag]');
+    const cards = [...root.querySelectorAll('#rc-st-grid .rc-st-card')];
+    const pageButtons = root.querySelectorAll('[data-st-page]');
+    const prevBtn = document.getElementById('rc-st-prev');
+    const nextBtn = document.getElementById('rc-st-next');
+    const mobileFilterBtn = document.getElementById('rc-st-mobile-filter-toggle');
+    const sidebar = document.getElementById('rc-st-sidebar');
+    const recTrack = document.getElementById('rc-rec-track');
+    const recPrev = document.getElementById('rc-rec-prev');
+    const recNext = document.getElementById('rc-rec-next');
+    const addButtons = root.querySelectorAll('[data-st-add]');
+    const toast = document.getElementById('rc-st-toast');
+
+    let activeCat = 'all';
+    let activeTag = 'all';
+    let query = '';
+    let currentPage = 1;
+    const perPage = 6;
+    const quoteItems = [];
+
+    function renderGrid() {
+      const matched = cards.filter((card) => {
+        const cat = card.getAttribute('data-st-cat');
+        const tags = (card.getAttribute('data-st-tags') || '').split(/\s+/);
+        const name = (card.getAttribute('data-st-name') || '').toLowerCase();
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchQuery = !query || name.includes(query);
+        return matchCat && matchTag && matchQuery;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(matched.length / perPage));
+      if (currentPage > totalPages) currentPage = 1;
+
+      const start = (currentPage - 1) * perPage;
+      const end = start + perPage;
+
+      cards.forEach((c) => c.setAttribute('hidden', ''));
+      matched.slice(start, end).forEach((c) => c.removeAttribute('hidden'));
+
+      pageButtons.forEach((btn) => {
+        const p = parseInt(btn.getAttribute('data-st-page'), 10);
+        btn.style.display = p <= totalPages ? 'inline-flex' : 'none';
+        btn.setAttribute('aria-current', p === currentPage ? 'page' : 'false');
+      });
+
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+    }
+
+    catButtons.forEach((btn) => {
+      if (btn.tagName !== 'BUTTON') return;
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-st-cat');
+        currentPage = 1;
+        catButtons.forEach((b) => {
+          if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        renderGrid();
+      });
+    });
+
+    tagButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTag = btn.getAttribute('data-st-tag');
+        currentPage = 1;
+        tagButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        renderGrid();
+      });
+    });
+
+    if (searchForm && searchInput) {
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        query = searchInput.value.trim().toLowerCase();
+        currentPage = 1;
+        renderGrid();
+      });
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value.trim().toLowerCase();
+        currentPage = 1;
+        renderGrid();
+      });
+    }
+
+    pageButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentPage = parseInt(btn.getAttribute('data-st-page'), 10);
+        renderGrid();
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { currentPage--; renderGrid(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { currentPage++; renderGrid(); });
+
+    if (mobileFilterBtn && sidebar) {
+      mobileFilterBtn.addEventListener('click', () => {
+        const open = sidebar.classList.toggle('is-open');
+        mobileFilterBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    if (recTrack && recPrev && recNext) {
+      recPrev.addEventListener('click', () => recTrack.scrollBy({ left: -280, behavior: 'smooth' }));
+      recNext.addEventListener('click', () => recTrack.scrollBy({ left: 280, behavior: 'smooth' }));
+    }
+
+    addButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.getAttribute('data-st-add');
+        quoteItems.push(item);
+        btn.textContent = 'Agregado ✓';
+        if (toast) {
+          toast.textContent = item + ' agregado (' + quoteItems.length + ' en lista)';
+          toast.classList.add('is-visible');
+          clearTimeout(window.__rcToastTimer);
+          window.__rcToastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+        }
+      });
+    });
+
+    renderGrid();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Rollos Chile Stuffsus",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Imagen de portada"
+    },
+    {
+      "type": "text",
+      "id": "hero_wordmark",
+      "label": "Texto gigante en portada",
+      "default": "Insumos"
+    },
+    {
+      "type": "text",
+      "id": "dock_title",
+      "label": "Título bajo portada",
+      "default": "Todo lo que tu operación necesita"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Número WhatsApp ventas",
+      "default": "56994388261"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rollos Chile Stuffsus"
+    }
+  ]
+}
+{% endschema %}

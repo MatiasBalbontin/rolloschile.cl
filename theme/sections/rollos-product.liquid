@@ -1,0 +1,152 @@
+{%- assign wa_number = section.settings.whatsapp_number | default: '56994388261' | replace: '+', '' | replace: ' ', '' -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="rc-page" id="rc-product-page">
+  <div class="rc-prod-layout">
+    <div class="rc-prod-gallery">
+      {%- if product.featured_media != blank -%}
+        <img
+          id="rc-prod-main-img"
+          src="{{ product.featured_media | image_url: width: 1000 }}"
+          alt="{{ product.title | escape }}"
+          class="rc-prod-gallery__main"
+          width="1000"
+          height="750"
+          loading="eager"
+        >
+      {%- else -%}
+        <img
+          id="rc-prod-main-img"
+          src="{{ 'rc-rollo-80x80.jpg' | asset_url }}"
+          alt="{{ product.title | escape }}"
+          class="rc-prod-gallery__main"
+          width="800"
+          height="600"
+          loading="eager"
+        >
+      {%- endif -%}
+
+      {%- if product.media.size > 1 -%}
+        <div class="rc-prod-thumbs">
+          {%- for media in product.media -%}
+            <button
+              type="button"
+              class="rc-prod-thumb{% if forloop.first %} is-active{% endif %}"
+              data-rc-thumb="{{ media | image_url: width: 1000 }}"
+              aria-label="Ver imagen {{ forloop.index }}"
+            >
+              <img src="{{ media | image_url: width: 200 }}" alt="{{ product.title | escape }}" width="68" height="68" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="rc-prod-info rc-glass-panel">
+      <span class="rc-page__eyebrow">Disponible con Factura DTE</span>
+      <h1 class="rc-page__title">{{ product.title }}</h1>
+      <p class="rc-prod-price" id="rc-prod-price">{{ current_variant.price | money }}</p>
+
+      {%- if product.description != blank -%}
+        <div class="rc-page__lead" style="margin-bottom: 22px;">{{ product.description }}</div>
+      {%- endif -%}
+
+      <form method="post" action="/cart/add" id="rc-prod-form">
+        {%- unless product.has_only_default_variant -%}
+          <div class="rc-prod-field">
+            <label for="rc-prod-variant" class="rc-prod-label">Formato / Presentación</label>
+            <select id="rc-prod-variant" name="id" class="rc-prod-select">
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  data-price="{{ variant.price | money }}"
+                  {% if variant.id == current_variant.id %}selected{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                >
+                  {{ variant.title }} — {{ variant.price | money }}{% unless variant.available %} (Agotado){% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- endunless -%}
+
+        <div class="rc-prod-field">
+          <label for="rc-prod-qty" class="rc-prod-label">Cantidad (cajas o unidades)</label>
+          <input id="rc-prod-qty" type="number" name="quantity" value="1" min="1" class="rc-prod-qty">
+        </div>
+
+        <div class="rc-prod-actions">
+          <button type="submit" class="rc-btn-primary" style="width: 100%;" {% unless current_variant.available %}disabled{% endunless %}>
+            {% if current_variant.available %}Agregar al carrito{% else %}Sin stock{% endif %}
+          </button>
+          <a
+            href="https://wa.me/{{ wa_number }}?text=Hola%2C%20quiero%20cotizar%20{{ product.title | url_encode }}."
+            target="_blank"
+            rel="noopener"
+            class="rc-btn-secondary"
+            style="width: 100%;"
+          >
+            Cotizar por WhatsApp
+          </a>
+        </div>
+      </form>
+
+      <div class="rc-prod-accordions">
+        <details class="rc-prod-acc" open>
+          <summary>Especificaciones técnicas</summary>
+          <div class="rc-prod-acc__body">
+            Papel térmico / adhesivo de alta sensibilidad libre de BPA. Núcleo estándar compatible con impresoras POS (Epson, Star, Bixolon, Transbank, SumUp) e impresoras térmicas de etiquetas (Zebra, TSC, Brother). Consulta medidas exactas en mm y diámetro de núcleo según formato.
+          </div>
+        </details>
+        <details class="rc-prod-acc">
+          <summary>Despacho a todo Chile</summary>
+          <div class="rc-prod-acc__body">
+            Despacho en el mismo día en Santiago (compras hasta las 14:00 hrs) y envíos por Starken, Chilexpress o Bluexpress a todas las regiones de Chile en 24–72 hrs hábiles. Emitimos Boleta o Factura Electrónica DTE inmediata.
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const mainImg = document.getElementById('rc-prod-main-img');
+    const thumbs = document.querySelectorAll('[data-rc-thumb]');
+    thumbs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (mainImg) mainImg.src = btn.getAttribute('data-rc-thumb');
+        thumbs.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+      });
+    });
+
+    const variantSelect = document.getElementById('rc-prod-variant');
+    const priceEl = document.getElementById('rc-prod-price');
+    if (variantSelect && priceEl) {
+      variantSelect.addEventListener('change', function () {
+        const opt = variantSelect.options[variantSelect.selectedIndex];
+        if (opt && opt.dataset.price) {
+          priceEl.textContent = opt.dataset.price;
+        }
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Producto Dark Rollos",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Número WhatsApp",
+      "default": "56994388261"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,53 @@
+/* =========================================================
+   ROLLOS CHILE — DESIGN TOKENS (APPLE LIGHT GLASSMORPHISM)
+   Centraliza paleta, tipografía, radios, sombras y ritmo.
+   ========================================================= */
+
+:root {
+  /* Tipografía sobria para audiencia comercial B2B en Chile */
+  --rc-font-sans: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Paleta de alto contraste */
+  --rc-bg: #F5F5F7;
+  --rc-surface: #FFFFFF;
+  --rc-glass: rgba(255, 255, 255, 0.78);
+  --rc-glass-nav: rgba(255, 255, 255, 0.86);
+
+  --rc-text: #0A0A0A;
+  --rc-text-secondary: #52525B;
+  --rc-text-muted: #71717A;
+
+  /* Acento corporativo Rollos Chile */
+  --rc-accent: #FF4D00;
+  --rc-accent-hover: #E04300;
+  --rc-accent-soft: rgba(255, 77, 0, 0.10);
+  --rc-on-accent: #FFFFFF;
+
+  /* Bordes y sombras suaves */
+  --rc-border: rgba(10, 10, 10, 0.08);
+  --rc-border-strong: rgba(10, 10, 10, 0.18);
+  --rc-shadow-nav: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --rc-shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+  --rc-shadow-hover: 0 20px 40px -12px rgba(255, 77, 0, 0.16);
+
+  /* Estados de stock */
+  --rc-stock-ok-bg: rgba(21, 128, 61, 0.10);
+  --rc-stock-ok-text: #15803D;
+  --rc-stock-low-bg: rgba(217, 119, 6, 0.12);
+  --rc-stock-low-text: #B45309;
+  --rc-stock-check-bg: rgba(255, 77, 0, 0.10);
+  --rc-stock-check-text: #C2410C;
+  --rc-stock-out-bg: rgba(113, 113, 122, 0.14);
+  --rc-stock-out-text: #52525B;
+
+  /* Radios y layout */
+  --rc-radius-panel: 18px;
+  --rc-radius-card: 14px;
+  --rc-radius-btn: 6px;
+  --rc-radius-pill: 999px;
+  --rc-container-max: 1160px;
+
+  /* Transiciones */
+  --rc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --rc-duration: 220ms;
+}

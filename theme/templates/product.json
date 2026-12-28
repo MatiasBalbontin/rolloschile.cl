@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rollos-product",
+      "settings": {
+        "whatsapp_number": "56994388261"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

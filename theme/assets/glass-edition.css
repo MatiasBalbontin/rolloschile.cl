@@ -1,0 +1,111 @@
+/* =========================================================
+   ROLLOS CHILE — FLOATING FROSTED GLASS HEADER (APPLE LIGHT)
+   Pure Black #0A0A0A | Industrial Orange #FF4D00 Hover
+   ========================================================= */
+
+:root {
+  --rc-bg: #F5F5F7;
+  --rc-surface: rgba(255, 255, 255, 0.78);
+  --rc-ink: #0A0A0A;
+  --rc-muted: #52525B;
+}
+
+html,
+body {
+  font-family: var(--font-body, 'IBM Plex Sans', -apple-system, sans-serif) !important;
+  color: var(--rc-ink) !important;
+  background: #F5F5F7 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Floating Glass Navbar */
+#header-group {
+  position: sticky !important;
+  top: 12px !important;
+  z-index: 50 !important;
+  padding-inline: clamp(12px, 3vw, 24px) !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+#header-component {
+  pointer-events: auto;
+  max-width: 1080px !important;
+  margin-inline: auto !important;
+  padding-inline: 14px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+  overflow: hidden;
+}
+
+#header-component .header__row {
+  background: transparent !important;
+  min-height: 42px !important;
+  padding-block: 3px !important;
+}
+
+#header-component .header-logo__text,
+#header-component .header__logo,
+#header-component button,
+#header-component a,
+#header-component svg {
+  color: #0A0A0A !important;
+}
+
+#header-component .header-logo__text,
+#header-component .header__logo {
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: #0A0A0A !important;
+}
+
+#header-component .menu-list__list {
+  gap: 4px !important;
+}
+
+#header-component .menu-list__link {
+  position: relative;
+  border-radius: 6px !important;
+  padding: 5px 9px !important;
+  line-height: 1.2 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  color: #0A0A0A !important;
+  background: transparent !important;
+  transition: color 180ms ease !important;
+}
+
+#header-component .menu-list__link::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  background: #FF4D00;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#header-component .menu-list__link:hover::after {
+  transform: scaleX(1);
+}
+
+#header-component .menu-list__link:hover,
+#header-component a:hover,
+#header-component button:hover {
+  background: transparent !important;
+  color: #FF4D00 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #header-component .menu-list__link::after {
+    transition: none;
+  }
+}

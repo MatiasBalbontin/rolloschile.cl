@@ -1,0 +1,92 @@
+<section class="rc-page" id="rc-cart-page">
+  <header class="rc-page__header">
+    <span class="rc-page__eyebrow">Resumen de Pedido · Factura DTE</span>
+    <h1 class="rc-page__title">Tu Carrito ({{ cart.item_count }})</h1>
+  </header>
+
+  {%- if cart.empty? -%}
+    <div class="rc-glass-panel" style="padding: 40px; text-align: center;">
+      <p class="rc-page__lead" style="margin: 0 auto 22px;">Tu carrito está vacío. Explora nuestros rollos térmicos, etiquetas y ribbons.</p>
+      <a href="/?open_catalog=true" class="rc-btn-primary">Seguir comprando</a>
+    </div>
+  {%- else -%}
+    <form action="/cart" method="post" novalidate class="rc-cart-layout">
+      <div class="rc-cart-items">
+        {%- for item in cart.items -%}
+          <div class="rc-cart-row rc-glass-panel">
+            <a href="{{ item.url }}">
+              {%- if item.image != blank -%}
+                <img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" class="rc-cart-row__img" width="84" height="84" loading="lazy">
+              {%- else -%}
+                <img src="{{ 'rc-rollo-80x80.jpg' | asset_url }}" alt="{{ item.title | escape }}" class="rc-cart-row__img" width="84" height="84" loading="lazy">
+              {%- endif -%}
+            </a>
+
+            <div>
+              <h2 class="rc-mh-card__title" style="margin-bottom: 4px;">
+                <a href="{{ item.url }}" class="rc-cine-link">{{ item.product.title }}</a>
+              </h2>
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="rc-mh-card__subtitle" style="margin-bottom: 6px;">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              <p style="margin: 0 0 10px; font-size: 0.9375rem; color: #52525B;">{{ item.final_price | money }} c/u</p>
+
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <label for="updates_{{ item.key }}" class="visually-hidden">Cantidad</label>
+                <input
+                  id="updates_{{ item.key }}"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  class="rc-prod-qty"
+                  style="width: 84px; min-height: 36px;"
+                >
+                <button type="submit" name="update" class="rc-btn-secondary" style="min-height: 36px; padding: 0 14px; font-size: 0.8125rem;">Actualizar</button>
+                <a href="/cart/change?line={{ forloop.index }}&quantity=0" style="font-size: 0.8125rem; color: #52525B; text-decoration: underline;">Eliminar</a>
+              </div>
+            </div>
+
+            <div style="text-align: right; font-weight: 700; font-size: 1.0625rem; color: #0A0A0A;">
+              {{ item.final_line_price | money }}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <aside class="rc-cart-summary rc-glass-panel">
+        <h2 style="margin: 0 0 16px; font-size: 1.25rem; color: #0A0A0A;">Resumen</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(10,10,10,0.08);">
+          <span style="color: #52525B;">Subtotal</span>
+          <strong style="font-size: 1.375rem; color: #0A0A0A;">{{ cart.total_price | money }}</strong>
+        </div>
+
+        <div class="rc-form-group">
+          <label for="rc-cart-note" class="rc-prod-label">Nota / Datos para Facturación DTE (RUT, Razón Social, Giro)</label>
+          <textarea
+            id="rc-cart-note"
+            name="note"
+            rows="3"
+            class="rc-form-textarea"
+            placeholder="Opcional: RUT, Razón Social, Giro y dirección para emitir tu Factura DTE..."
+          >{{ cart.note }}</textarea>
+        </div>
+
+        <button type="submit" name="checkout" class="rc-btn-primary" style="width: 100%; margin-top: 8px;">
+          Finalizar compra
+        </button>
+        <a href="/?open_catalog=true" class="rc-btn-secondary" style="width: 100%; margin-top: 10px;">
+          Seguir comprando
+        </a>
+      </aside>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Carrito Dark Rollos",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

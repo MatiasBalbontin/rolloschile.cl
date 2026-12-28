@@ -1,0 +1,87 @@
+{%- assign wa_number = section.settings.whatsapp_number | default: '56994388261' | replace: '+', '' | replace: ' ', '' -%}
+
+<section class="rc-page" id="rc-contact-page">
+  <header class="rc-page__header">
+    <span class="rc-page__eyebrow">Atención Empresas y Mayoristas</span>
+    <h1 class="rc-page__title">{{ page.title | default: 'Contacto y Cotizaciones' }}</h1>
+    <p class="rc-page__lead">¿Necesitas precios por volumen, despacho prioritario o facturación electrónica DTE? Escríbenos directo.</p>
+  </header>
+
+  <div class="rc-contact-grid">
+    <div class="rc-contact-form rc-glass-panel">
+      {% form 'contact' %}
+        {%- if form.posted_successfully? -%}
+          <div class="rc-glass-panel" style="padding: 16px; margin-bottom: 18px; border-color: rgba(255, 77, 0, 0.4);">
+            <p style="margin: 0; color: #0A0A0A; font-weight: 500;">¡Mensaje enviado! Te responderemos a la brevedad.</p>
+          </div>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <div class="rc-glass-panel" style="padding: 16px; margin-bottom: 18px; border-color: rgba(248, 113, 113, 0.5);">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div class="rc-form-group">
+          <label for="rc-contact-name" class="rc-prod-label">Nombre</label>
+          <input id="rc-contact-name" type="text" name="contact[name]" class="rc-form-input" placeholder="Tu nombre o contacto comercial" required>
+        </div>
+
+        <div class="rc-form-group">
+          <label for="rc-contact-company" class="rc-prod-label">Empresa / RUT (opcional para DTE)</label>
+          <input id="rc-contact-company" type="text" name="contact[empresa_rut]" class="rc-form-input" placeholder="Ej: Comercial SpA · 76.123.456-7">
+        </div>
+
+        <div class="rc-form-group">
+          <label for="rc-contact-email" class="rc-prod-label">Correo electrónico</label>
+          <input id="rc-contact-email" type="email" name="contact[email]" class="rc-form-input" placeholder="correo@empresa.cl" required>
+        </div>
+
+        <div class="rc-form-group">
+          <label for="rc-contact-body" class="rc-prod-label">Mensaje</label>
+          <textarea id="rc-contact-body" name="contact[body]" rows="5" class="rc-form-textarea" placeholder="Indícanos medidas, cantidad de cajas o consulta..." required></textarea>
+        </div>
+
+        <button type="submit" class="rc-btn-primary" style="width: 100%;">Enviar mensaje</button>
+      {% endform %}
+    </div>
+
+    <div class="rc-contact-cards">
+      <div class="rc-contact-card rc-glass-panel">
+        <h3>WhatsApp Directo</h3>
+        <p style="margin-bottom: 12px;">Respuesta rápida para cotizaciones mayoristas y stock inmediato: <strong>+56 9 9438 8261</strong>.</p>
+        <a href="https://wa.me/{{ wa_number }}?text=Hola%2C%20necesito%20cotizar%20rollos%20t%C3%A9rmicos%20o%20etiquetas." target="_blank" rel="noopener" class="rc-btn-secondary">Escribir por WhatsApp</a>
+      </div>
+
+      <div class="rc-contact-card rc-glass-panel">
+        <h3>Horario de Atención</h3>
+        <p>Lunes a Viernes de 09:00 a 18:30 hrs. Compras confirmadas antes de las 14:00 hrs salen el mismo día en Santiago.</p>
+      </div>
+
+      <div class="rc-contact-card rc-glass-panel">
+        <h3>Despacho 24h a todo Chile</h3>
+        <p>Envíos diarios a todo el país vía Starken, Chilexpress o Bluexpress con seguimiento en línea.</p>
+      </div>
+
+      <div class="rc-contact-card rc-glass-panel">
+        <h3>Facturación Electrónica DTE</h3>
+        <p>Emitimos boleta o factura electrónica SII al instante en cada compra. Puedes indicar tu RUT en el carrito o al finalizar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contacto Dark Rollos",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Número WhatsApp",
+      "default": "56994388261"
+    }
+  ]
+}
+{% endschema %}
