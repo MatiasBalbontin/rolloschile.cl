@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CATEGORIES, buildWhatsAppUrl, type Product } from '../data/mockData';
+import { HeroCarousel } from '../components/HeroCarousel';
 import { ProductCard } from '../components/ProductCard';
 
 export function HomePage({ products }: { products: Product[] }) {
@@ -7,7 +8,7 @@ export function HomePage({ products }: { products: Product[] }) {
   const categoryItems = CATEGORIES.filter((c) => c.slug !== 'all');
 
   const wsUrl = buildWhatsAppUrl(
-    'Hola Rollos Chile, quiero cotizar rollos térmicos o etiquetas para mi empresa.'
+    'Hola agente de ventas, quiero cotizar rollos térmicos o etiquetas para mi empresa.'
   );
 
   return (
@@ -16,7 +17,7 @@ export function HomePage({ products }: { products: Product[] }) {
         <div className="rc-glass-panel rc-hero__copy rc-reveal">
           <span className="rc-eyebrow">Insumos POS y Logística B2B · Chile</span>
           <h1 className="rc-hero__title">
-            Rollos térmicos y etiquetas con stock verificado y despacho rápido.
+            Rollos térmicos y etiquetas con despacho rápido.
           </h1>
           <p className="rc-hero__subtitle">
             Abastecimiento directo por caja y rollo para comercio, e-commerce y bodegas.
@@ -25,19 +26,19 @@ export function HomePage({ products }: { products: Product[] }) {
 
           <div className="rc-hero__actions">
             <Link to="/catalogo" className="rc-btn rc-btn--primary">
-              Ver catálogo completo
-            </Link>
-            <Link to="/seguimiento" className="rc-btn rc-btn--secondary">
-              Seguimiento de pedido
+              Ver catálogo
             </Link>
             <a
               href={wsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rc-btn rc-btn--ghost"
+              className="rc-btn rc-btn--secondary"
             >
               Cotizar por WhatsApp
             </a>
+            <Link to="/seguimiento" className="rc-hero__tertiary">
+              Seguimiento →
+            </Link>
           </div>
 
           <div className="rc-hero__metrics rc-reveal rc-reveal--delay-1">
@@ -56,23 +57,10 @@ export function HomePage({ products }: { products: Product[] }) {
           </div>
         </div>
 
-        <div className="rc-hero__media rc-reveal rc-reveal--delay-2">
-          <img
-            src="/images/rc-hero.jpg"
-            alt="Rollos térmicos y etiquetas industriales Rollos Chile"
-          />
-          <div className="rc-hero__caption">
-            <span>
-              <strong>Cobertura nacional:</strong> Bluexpress, Starken y Chilexpress
-            </span>
-            <Link to="/catalogo" style={{ color: 'var(--rc-accent)', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-              Explorar →
-            </Link>
-          </div>
-        </div>
+        <HeroCarousel />
       </div>
 
-      <div className="rc-section-head">
+      <div className="rc-section-head" id="categorias">
         <div>
           <span className="rc-eyebrow">Líneas de producto</span>
           <h2>Categorías principales</h2>
@@ -92,7 +80,7 @@ export function HomePage({ products }: { products: Product[] }) {
               className="rc-cat-card"
             >
               <div>
-                <span className="rc-eyebrow">{count} SKU{count === 1 ? '' : 's'}</span>
+                <span className="rc-eyebrow">{count} {count === 1 ? 'SKU' : 'SKUs'}</span>
                 <h3>{cat.label}</h3>
                 <p>
                   Formato industrial y comercial con tramos por volumen e IVA incluido.
@@ -102,9 +90,20 @@ export function HomePage({ products }: { products: Product[] }) {
             </Link>
           );
         })}
+
+        <Link to="/catalogo" className="rc-cat-card rc-cat-card--closing">
+          <div>
+            <span className="rc-eyebrow">{products.length} SKUs activos</span>
+            <h3>Catálogo completo B2B</h3>
+            <p>
+              Revisa todos los formatos, medidas especiales y precios mayoristas con Factura DTE.
+            </p>
+          </div>
+          <span className="rc-cat-card__link">Explorar catálogo →</span>
+        </Link>
       </div>
 
-      <div className="rc-section-head">
+      <div className="rc-section-head" id="productos-clave">
         <div>
           <span className="rc-eyebrow">Alta rotación</span>
           <h2>Productos clave</h2>

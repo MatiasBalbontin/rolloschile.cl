@@ -3,7 +3,7 @@ import { WHATSAPP_NUMBER, buildWhatsAppUrl } from '../data/mockData';
 
 export function ContactPage() {
   const waUrl = buildWhatsAppUrl(
-    'Hola Rollos Chile, necesito cotización comercial B2B o asesoría sobre insumos.'
+    'Hola agente de ventas, necesito cotización comercial B2B o asesoría sobre insumos.'
   );
 
   return (

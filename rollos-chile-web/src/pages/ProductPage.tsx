@@ -45,7 +45,7 @@ export function ProductPage({ products }: { products: Product[] }) {
     : 'Comuna de despacho: [indicar comuna aquí].';
 
   const waMessage = [
-    `Hola Rollos Chile, quiero solicitar un pedido:`,
+    `Hola agente de ventas, quiero solicitar un pedido:`,
     `• SKU: ${product.sku}`,
     `• Producto: ${product.name}`,
     `• Cantidad: ${qty}`,
